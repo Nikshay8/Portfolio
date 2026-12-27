@@ -25,7 +25,6 @@ const projects = [
     desc: "Medicine adherence tracker that alerts caregivers when doses are missed.",
     tags: ["Django", "MySQL", "Playwright", "Gemini API"],
     github: "https://github.com/Nikshay8/Medicare-Smart-Medicine-Tracker-Adherence",
-    demo: "https://nikshay-portfolio.vercel.app/",
     img: "/medicare.png",
   },
   {
@@ -33,7 +32,6 @@ const projects = [
     desc: "Desktop app where citizens report public issues and admins act on them.",
     tags: ["Java", "Swing", "JDBC", "MySQL"],
     github: "https://github.com/Nikshay8/Citizens-Voice-A-Public-Complaint-Reporter",
-    demo: "https://nikshay-portfolio.vercel.app/",
     img: "/citizens-voice.png",
   },
 ];
