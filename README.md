@@ -2,7 +2,7 @@
 
 Personal portfolio website built with React and Vite. It showcases my projects, skills, experience, education and leadership work, with a dark and light theme and a responsive layout.
 
-**Live site:** https://your-site.vercel.app <!-- TODO: paste your Vercel link -->
+**Live site:** https://nikshay-portfolio.vercel.app/ <!-- TODO: paste your Vercel link -->
 
 <!-- TODO: add a screenshot of the site, for example public/preview.png, then uncomment the line below -->
 <!-- ![Portfolio preview](public/preview.png) -->
