@@ -10,20 +10,22 @@ const me = {
   photo: "/me.jpeg", // your profile photo inside /public
 };
 
+const navLinks = ["About", "Projects", "Skills", "Experience", "Contact"];
+
 const projects = [
   {
     name: "CodeLoop",
     desc: "DSA progress and revision tracker for NeetCode 150, Blind 75 and Striver's A2Z, with spaced-repetition reminders.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
-    github: me.github, // TODO: paste repo link
-    demo: "", // TODO: paste live demo link
+    github: "https://github.com/Nikshay8/CodeLoop",
+    demo: "", // TODO: paste CodeLoop live demo link (leave empty to hide the button)
     img: "/codeloop.png",
   },
   {
     name: "Medicare",
     desc: "Medicine adherence tracker that alerts caregivers when doses are missed.",
     tags: ["Django", "MySQL", "Playwright", "Gemini API"],
-    github: me.github, // TODO: paste repo link
+    github: "https://github.com/Nikshay8/Medicare-Smart-Medicine-Tracker-Adherence",
     demo: "",
     img: "/medicare.png",
   },
@@ -31,7 +33,7 @@ const projects = [
     name: "Citizen's Voice",
     desc: "Desktop app where citizens report public issues and admins act on them.",
     tags: ["Java", "Swing", "JDBC", "MySQL"],
-    github: me.github, // TODO: paste repo link
+    github: "https://github.com/Nikshay8/Citizens-Voice-A-Public-Complaint-Reporter",
     demo: "",
     img: "/citizens-voice.png",
   },
@@ -91,7 +93,7 @@ function Section({ id, num, title, children }) {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { ref.current.classList.add("in"); io.disconnect(); }
-    }, { threshold: 0.08 });
+    }, { threshold: 0.05 });
     io.observe(ref.current);
     return () => io.disconnect();
   }, []);
@@ -107,6 +109,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem("theme") || "dark"; } catch { return "dark"; }
   });
+  const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -124,23 +127,28 @@ export default function App() {
     <>
       <header className="nav">
         <div className="container nav-inner">
-          <a href="#top" className="brand" aria-label="Home"><span></span></a>
-          <nav>
-            {["About", "Projects", "Skills", "Experience", "Contact"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>
+          <a href="#top" className="brand" aria-label="Home">N<span>.</span></a>
+          <nav className={menu ? "open" : ""} aria-label="Sections">
+            {navLinks.map((s) => (
+              <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>
             ))}
+          </nav>
+          <div className="nav-actions">
             <a className="nav-cta" href={me.resume} download>Resume ↓</a>
-            <button className="toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle light and dark theme">
+            <button className="icon-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle light and dark theme">
               {theme === "dark" ? "☀" : "☾"}
             </button>
-          </nav>
+            <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Open menu" aria-expanded={menu}>
+              <span /><span /><span />
+            </button>
+          </div>
         </div>
       </header>
 
       <main id="top" className="container">
         {/* Hero */}
         <section className="hero">
-          <div>
+          <div className="hero-text">
             <p className="label">Full-stack developer / Backend / Test automation</p>
             <h1>Nikshay <em>Singh</em></h1>
             <p className="intro">I build web and desktop apps end to end: REST APIs, databases, clean interfaces and the automated tests that keep them reliable.</p>
@@ -191,7 +199,7 @@ export default function App() {
           <h2>What I use, and for what.</h2>
           <div className="grid-4">
             {skills.map(([group, items]) => (
-              <div className="card" key={group}>
+              <div className="card skills-card" key={group}>
                 <p className="label">{group}</p>
                 {items.map(([name, slug]) => (
                   <div className="skill" key={name}>
