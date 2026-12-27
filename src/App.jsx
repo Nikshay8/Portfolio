@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-// ---------- Edit your content here ----------
 const me = {
   email: "singhnikshay888@gmail.com",
   github: "https://github.com/Nikshay8",
   linkedin: "https://linkedin.com/in/nikshay-singh-b4425522a",
-  resume: "/Nikshay_Singh_Resume_2026.pdf", // put the PDF inside /public
-  photo: "/me.jpeg", // your profile photo inside /public
+  resume: "/Nikshay_Singh_Resume_2026.pdf", 
+  photo: "/me.jpeg", 
 };
 
 const navLinks = ["About", "Projects", "Skills", "Experience", "Contact"];
@@ -18,7 +17,7 @@ const projects = [
     desc: "DSA progress and revision tracker for NeetCode 150, Blind 75 and Striver's A2Z, with spaced-repetition reminders.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Nikshay8/CodeLoop",
-    demo: "", // TODO: paste CodeLoop live demo link (leave empty to hide the button)
+    demo: "https://nikshay-portfolio.vercel.app/",
     img: "/codeloop.png",
   },
   {
@@ -26,7 +25,7 @@ const projects = [
     desc: "Medicine adherence tracker that alerts caregivers when doses are missed.",
     tags: ["Django", "MySQL", "Playwright", "Gemini API"],
     github: "https://github.com/Nikshay8/Medicare-Smart-Medicine-Tracker-Adherence",
-    demo: "",
+    demo: "https://nikshay-portfolio.vercel.app/",
     img: "/medicare.png",
   },
   {
@@ -34,7 +33,7 @@ const projects = [
     desc: "Desktop app where citizens report public issues and admins act on them.",
     tags: ["Java", "Swing", "JDBC", "MySQL"],
     github: "https://github.com/Nikshay8/Citizens-Voice-A-Public-Complaint-Reporter",
-    demo: "",
+    demo: "https://nikshay-portfolio.vercel.app/",
     img: "/citizens-voice.png",
   },
 ];
@@ -127,7 +126,9 @@ export default function App() {
     <>
       <header className="nav">
         <div className="container nav-inner">
-          <a href="#top" className="brand" aria-label="Home">N<span>.</span></a>
+          <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Open menu" aria-expanded={menu}>
+            <span /><span /><span />
+          </button>
           <nav className={menu ? "open" : ""} aria-label="Sections">
             {navLinks.map((s) => (
               <a key={s} href={`#${s.toLowerCase()}`} onClick={() => setMenu(false)}>{s}</a>
@@ -137,9 +138,6 @@ export default function App() {
             <a className="nav-cta" href={me.resume} download>Resume ↓</a>
             <button className="icon-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle light and dark theme">
               {theme === "dark" ? "☀" : "☾"}
-            </button>
-            <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Open menu" aria-expanded={menu}>
-              <span /><span /><span />
             </button>
           </div>
         </div>
